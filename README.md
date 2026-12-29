@@ -52,10 +52,8 @@ The dev server runs on port `10101` by default and opens CloudCannon in your bro
 files in this repo. Content edits sync to disk as you make them; re-run the build after changing
 components or templates to refresh the preview.
 
-`npm run build` produces the English site only — Rosey runs in `.cloudcannon/postbuild`, after
-the Eleventy build. To preview the translated site locally, run the commands in that file after
-`npm run build`, then serve the result with `cloudcannon dev _site`. Note that it moves `_site` to
-`_untranslated_site`, so re-run `npm run build` before your next plain preview.
+`npm run build` is the whole build, translations and search index included, and it's the same command CloudCannon runs.
+`_untranslated_site` is the English-only build that Rosey translates from; it's gitignored.
 
 Before you commit configuration changes, validate them:
 
@@ -120,6 +118,7 @@ Skill files land in `.agents/skills/`, with agent-specific directories such as `
 - [Editable regions](#editable-regions)
 - [Styling](#styling)
 - [Blog with pagination & tags](#blog-with-pagination--tags)
+- [Search](#search)
 - [Data files](#data-files)
 - [Image Optimization](#image-optimization)
 - [Optimised for editing in CloudCannon](#optimised-for-editing-in-cloudcannon)
@@ -132,12 +131,14 @@ The site is built in English, then translated into French and German by [Rosey](
 
 #### The pipeline
 
-Everything lives in `.cloudcannon/postbuild`, which runs after `npm run build`:
+It's the `rosey` script in `package.json`, which `npm run build` runs after Eleventy:
 
 1. `rosey generate` scans `_site` for `data-rosey` attributes and collects them into `rosey/base.json`.
 2. `rosey-cloudcannon-connector write-locales` syncs those keys into `rosey/locales/{fr,de}.json` and writes the locale manifest to `_site/_rcc/locales.json`.
-3. `rosey-cloudcannon-connector install-client` copies the browser client to `_site/_rcc/client.mjs`. Eleventy doesn't bundle browser JS, so `layout.html` imports that URL rather than a bare specifier.
-4. `rosey build` reads the locale files and writes the translated site.
+3. `rosey-cloudcannon-connector install-client` copies the browser client to `_site/_rcc/client.mjs`. Eleventy doesn't bundle browser JS, so `layout.html` imports that URL rather than a bare specifier. It runs before `rosey build`, so the file is in the tree Rosey copies.
+4. `rosey build` reads the locale files and writes the translated site. `--exclusions` lets JSON files through: Rosey's default drops `_rcc/locales.json`, and without it the switcher doesn't appear.
+
+If you change a site's build command in CloudCannon, keep it running `npm run build`. `eleventy` on its own skips Rosey.
 
 > **The site must set `CLOUDCANNON_SYNC_PATHS=/rosey/`.** Without it, CloudCannon doesn't sync the locale files back to the repository and **translations are lost on every build**. It's already in `.cloudcannon/initial-site-settings.json`.
 
@@ -182,7 +183,7 @@ Opt-in is deliberate, not laziness: blog posts set `rosey_seo: false`, because t
 2. Create `src/pages/blog_<code>/` with a `blog_<code>.11tydata.js` that calls the shared factory.
 3. Add a `posts_<code>` collection and a `data_config.locales_<code>` entry to `cloudcannon.config.yml`, and put the collection in the Blogging group.
 4. Add `'!blog_<code>/*'` to the `pages` collection's `glob` in `cloudcannon.config.yml`. Without it the new posts appear in both Pages and `posts_<code>`, and the Pages entry opens them with the wrong schema.
-5. Add the code to `--locales` in `.cloudcannon/postbuild`, so the first build writes `rosey/locales/<code>.json`. Until that file exists the language is missing from `_rcc/locales.json` and the connector's switcher won't offer it.
+5. Add the code to `--locales` in the `rosey:locales` script in `package.json`, so the first build writes `rosey/locales/<code>.json`. Until that file exists the language is missing from `_rcc/locales.json` and the connector's switcher won't offer it.
 
 Everything else — the locale picker, the `data-rcc-exclude` list, the tag pages, the blog listing — is derived from that one map.
 
@@ -264,6 +265,46 @@ drafts:
 ```
 
 in the cloudcannon.config.yml file.
+
+### Search
+
+[Pagefind](https://pagefind.app/) powers the search box on the blog listing pages. The `index:search` script indexes the built HTML and writes the index and its UI files to `_site/pagefind`.
+
+#### What gets indexed
+
+Blog posts only. `src/_includes/layouts/post.html` has `data-pagefind-body` on the post body, and once any page has that attribute, Pagefind skips every page without it. Post titles are searchable too: Pagefind reads them from the page's `<h1>`. The thumbnail in each result comes from `data-pagefind-meta` on the post's main image.
+
+- **Include another page:** add `data-pagefind-body` to the element that wraps its content.
+- **Exclude part of a page:** add `data-pagefind-ignore` to that element.
+- **Exclude a whole page:** leave `data-pagefind-body` off it. For a single post, make the attribute conditional on a frontmatter value in `post.html`.
+
+#### The search box
+
+It's `src/_includes/partials/blog/search.html`, included in `src/_includes/layouts/blog.html`. Its colour, font and width are set by `.blog-search` in `src/assets/styles/_blog.scss`.
+
+To add it to another page, include the partial in that page's layout, once per page:
+
+```liquid
+{% include 'partials/blog/search.html' %}
+```
+
+#### Languages
+
+Pagefind builds a separate index for each `<html lang>` value, so a search on `/fr/blog/` returns French posts only. Pagefind translates the search box's own text, so it has no Rosey keys. A new language needs no search setup.
+
+`index:search` must stay after `rosey` in the `build` script. Before it, the English posts haven't moved to `/en/` yet, and their results would link to Rosey's redirect pages instead.
+
+#### Local development
+
+Search needs a full `npm run build`. `npm start` doesn't run Pagefind, so the search box is missing, or uses an old index if `_site` still has one from an earlier build.
+
+#### Remove search
+
+1. Remove `index:search` from the `build` script in `package.json`, and delete the `index:search` script.
+2. Run `npm uninstall pagefind`.
+3. Delete `src/_includes/partials/blog/search.html` and its include in `src/_includes/layouts/blog.html`.
+4. Remove `data-pagefind-body` and `data-pagefind-meta` from `src/_includes/layouts/post.html`.
+5. Remove `.blog-search` from `src/assets/styles/_blog.scss`.
 
 ### Data files
 
