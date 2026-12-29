@@ -1,0 +1,13 @@
+{%- comment -%}
+  These files are written to _site/pagefind by `index:search`, so they only
+  exist after a full `npm run build`.
+{%- endcomment -%}
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script src="/pagefind/pagefind-ui.js"></script>
+<div id="search" class="blog-search"></div>
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    if (!window.PagefindUI) return;
+    new PagefindUI({ element: "#search", showSubResults: true });
+  });
+</script>

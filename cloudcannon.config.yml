@@ -16,7 +16,7 @@ paths:
 collections_config:
   pages:
     path: src/pages
-    # The postbuild omits `--default-language-at-root`, so `rosey build` moves
+    # `rosey:build` omits `--default-language-at-root`, so `rosey build` moves
     # English from / to /en/ and leaves a redirect at the root.
     url: '/en/[full_slug]/'
     glob:

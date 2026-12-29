@@ -12,7 +12,13 @@
     "tailwind:build": "tailwindcss -i src/assets/styles/tailwind.css -o _site/assets/styles/tailwind.css",
     "start": "npm-run-all sass:build tailwind:build --parallel sass:watch tailwind:watch eleventy:watch",
     "clean": "rm -rf _site _untranslated_site",
-    "build": "npm-run-all clean sass:build tailwind:build eleventy:build",
+    "build": "npm-run-all clean sass:build tailwind:build eleventy:build rosey index:search",
+    "rosey": "npm-run-all rosey:generate rosey:locales rosey:client rosey:build",
+    "rosey:generate": "rosey generate --source _site",
+    "rosey:locales": "rosey-cloudcannon-connector write-locales --source rosey --dest _site --locales fr,de",
+    "rosey:client": "rosey-cloudcannon-connector install-client --dest _site",
+    "rosey:build": "rm -rf _untranslated_site && mv _site _untranslated_site && rosey build --source _untranslated_site --dest _site --default-language en --exclusions \"\\.(html?)$\"",
+    "index:search": "pagefind --site _site",
     "lint": "biome check",
     "biome": "biome check --write"
   },
@@ -23,6 +29,7 @@
     "@11ty/eleventy": "^3.1.6",
     "@biomejs/biome": "2.4.4",
     "@tailwindcss/cli": "^4.3.3",
+    "pagefind": "^1.6.0",
     "sass": "^1.101.7",
     "tailwindcss": "^4.3.3"
   },

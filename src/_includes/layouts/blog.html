@@ -10,6 +10,7 @@ layout: layouts/layout.html
       class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-center xl:mb-12"
       {% if locale == i18n.default_locale %}data-editable="text" data-type="span" data-prop="title"{% endif %}
       data-rosey="title">{{ title }}</h1>
+    {% include 'partials/blog/search.html' %}
     <section class="blog-index mx-auto flex flex-col justify-center">
         {% assign posts = listing.posts %}
         {% include 'partials/blog/list.html' %}
