@@ -1,6 +1,7 @@
 {%- comment -%}
   The key wraps only the label, keeping icon markup out of the translated value.
 {%- endcomment -%}
+{% if button_text != blank %}
 <button
   data-rosey-ns="{{ _uuid }}"
   style="--hover_brightness: {{ hover_brightness }}; background-color: transparent; border: 2px solid {{text_color}}"
@@ -14,3 +15,4 @@
     <span data-rosey="button_text">{{ button_text }}</span>
   </a>
 </button>
+{% endif %}

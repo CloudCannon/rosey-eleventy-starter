@@ -1,7 +1,7 @@
 <section class="featured-posts" data-rosey-ns="{{ _uuid }}" style="background-color: {{background_color}};">
   <div class="featured-posts__wrapper">
-    <h2 class="featured-posts__heading" style="color: {{heading.color}};" data-editable="text" data-type="span" data-prop="heading.heading_text" data-rosey="heading">{{heading.heading_text}}</h2>
-    <div class="featured-posts__description markdown-text" style="color: {{description.color}};" data-editable="text" data-type="block" data-prop="description.markdown_content" data-rosey="description">
+    <h2 class="featured-posts__heading{% if heading.heading_text == blank %} is-empty{% endif %}" style="color: {{heading.color}};" data-editable="text" data-type="span" data-prop="heading.heading_text" data-rosey="heading">{{heading.heading_text}}</h2>
+    <div class="featured-posts__description markdown-text{% if description.markdown_content == blank %} is-empty{% endif %}" style="color: {{description.color}};" data-editable="text" data-type="block" data-prop="description.markdown_content" data-rosey="description">
       {% if description.markdown_content %}{{ description.markdown_content | renderMarkdown }}{% endif %}
     </div>
 

@@ -4,6 +4,8 @@ const MarkdownIt = require("markdown-it");
 
 /* 11ty config imports */
 const image_shortcode = require("./_11ty_config/image_shortcode");
+const roseyFilters = require("./_11ty_config/rosey");
+const { tagName } = require("./_11ty_config/tags");
 const {
 	DEFAULT_LOCALE,
 	LOCALES,
@@ -14,10 +16,6 @@ const {
 const md = new MarkdownIt({ html: true });
 
 const PAGE_SIZE = 3;
-
-// Rosey matches whole strings per key, so "Seo" in one place and "SEO" in
-// another is a permanently stale translation.
-const TAG_LABEL_OVERRIDES = { seo: "SEO", cms: "CMS", rss: "RSS" };
 
 module.exports = async function (eleventyConfig) {
 	const { RenderPlugin } = await import("@11ty/eleventy");
@@ -88,13 +86,11 @@ module.exports = async function (eleventyConfig) {
 		},
 	);
 
-	eleventyConfig.addLiquidFilter("tagLabel", function (tag) {
-		if (!tag) return "";
-		const slug = String(tag).toLowerCase();
-		return (
-			TAG_LABEL_OVERRIDES[slug] ?? slug.charAt(0).toUpperCase() + slug.slice(1)
-		);
-	});
+	for (const [name, filter] of Object.entries(roseyFilters)) {
+		eleventyConfig.addLiquidFilter(name, filter);
+	}
+
+	eleventyConfig.addLiquidFilter("tagName", tagName);
 
 	eleventyConfig.addLiquidFilter("localDate", function (date, locale) {
 		const config = LOCALES[locale] || LOCALES[DEFAULT_LOCALE];
@@ -166,28 +162,28 @@ module.exports = async function (eleventyConfig) {
 	});
 
 	// Eleventy's frontmatter tag collections are global, so a `collections.seo`
-	// lookup would mix languages onto one tag page.
+	// lookup would mix languages onto one tag page. Every language gets a page
+	// for each tag used in any of them, because Rosey fills a missing
+	// /fr/blog/tags/x/ with a copy of the English page.
 	eleventyConfig.addCollection("tagPages", function (collectionApi) {
-		const pages = [];
-		for (const code of LOCALE_CODES) {
-			const byTag = new Map();
-			for (const post of postsFor(collectionApi, code)) {
-				for (const tag of post.data.tags || []) {
-					const slug = String(tag).toLowerCase();
-					if (!byTag.has(slug)) byTag.set(slug, []);
-					byTag.get(slug).push(post);
-				}
-			}
-			for (const [tag, posts] of byTag) {
-				pages.push({
-					locale: code,
-					tag,
-					posts,
-					url: `${localePrefix(code)}/blog/tags/${tag}/`,
-				});
-			}
-		}
-		return pages;
+		const slugsOf = (post) =>
+			(post.data.tags || []).map((tag) => String(tag).toLowerCase());
+		const postsByLocale = LOCALE_CODES.map((code) => ({
+			code,
+			posts: postsFor(collectionApi, code),
+		}));
+		const tags = new Set(
+			postsByLocale.flatMap(({ posts }) => posts.flatMap(slugsOf)),
+		);
+
+		return postsByLocale.flatMap(({ code, posts }) =>
+			[...tags].map((tag) => ({
+				locale: code,
+				name: tagName(tag, code),
+				posts: posts.filter((post) => slugsOf(post).includes(tag)),
+				url: `${localePrefix(code)}/blog/tags/${tag}/`,
+			})),
+		);
 	});
 
 	return {

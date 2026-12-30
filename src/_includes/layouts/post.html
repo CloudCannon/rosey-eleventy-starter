@@ -49,7 +49,7 @@ layout: layouts/layout.html
       An empty root drops to the global namespace, so every post in every
       language shares one `recent_posts` translation instead of one per post.
     {%- endcomment -%}
-    <h2 class="text-2xl" data-rosey="recent_posts">Recent Posts</h2>
+    <h2 class="text-2xl" data-rosey="recent_posts" data-rosey-value="{{ translations | roseyValue: 'recent_posts' }}">Recent Posts</h2>
     <div class="grid sm:grid-cols-2 gap-5 mt-5">
         {% assign latest_posts = collections[posts_collection] | default: collections.posts %}
         {% for post in latest_posts limit:2 %}

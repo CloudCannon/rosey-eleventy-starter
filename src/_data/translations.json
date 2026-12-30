@@ -1,0 +1,16 @@
+{
+	"fr": {
+		"title_format": "",
+		"default_description": "",
+		"recent_posts": "Articles récents",
+		"tag_page_description": "Articles étiquetés sur le blog Eleventy Multilingual Starter.",
+		"no_tagged_posts": "Aucun article avec ce tag pour l'instant."
+	},
+	"de": {
+		"title_format": "",
+		"default_description": "",
+		"recent_posts": "Neueste Beiträge",
+		"tag_page_description": "Verschlagwortete Beiträge im Blog des Eleventy Multilingual Starter.",
+		"no_tagged_posts": "Noch keine Beiträge mit diesem Schlagwort."
+	}
+}

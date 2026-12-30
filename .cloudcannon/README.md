@@ -11,7 +11,6 @@ Most text is written once in English and translated separately — you don't rew
 - [Blog (Français)](cloudcannon:collections/posts_fr)
 - [Blog (Deutsch)](cloudcannon:collections/posts_de)
 - [Site-wide content](cloudcannon:collections/data)
-- [Translations](cloudcannon:collections/locales)
 
 ## Editing pages
 
@@ -31,7 +30,7 @@ Three things to know:
 
 - **Only text is translated.** Images, colours, links and layout are shared across every language. Change an image and it changes everywhere.
 - **The sidebar always edits English.** Even while you're viewing French, the sidebar inputs are the English source. Use the on-page editors for translations.
-- **Some text isn't on the page.** Page titles and search-engine descriptions live in the head of the document. Find those under [Translations](cloudcannon:collections/locales).
+- **Some text isn't on the page.** Page titles and search-engine descriptions live in the head of the document. Translate those in the page's **SEO** section, under **Translations**. The "Recent Posts" heading is in [translations.json](cloudcannon:collections/data/translations.json).
 
 You can drag the translate button somewhere else if it's covering something.
 
@@ -65,7 +64,11 @@ The page that lists all the posts is shared across languages, so its heading is 
 
 ### Tag names
 
-Tag names are translated once and reused everywhere they appear — on a post, in the listing, and as the tag page heading. Find them under [Translations](cloudcannon:collections/locales), grouped as `tags:`.
+Tag names are translated once and reused everywhere they appear — in the listing, and as the tag page heading. Translate them in [blog_tags.json](cloudcannon:collections/data/blog_tags.json), under **Translations**. A blank translation shows the English name.
+
+Pick the same tags on the French and German copies of a post as on the English one. If you change a tag's **slug**, pick the tag again on every post that uses it.
+
+Every tag has a page in all three languages. If a language has no posts with that tag, the page says so. That message is in [translations.json](cloudcannon:collections/data/translations.json).
 
 The web address of a tag page stays in English (`/fr/blog/tags/marketing/`). That's intentional — it keeps existing links working.
 
@@ -76,21 +79,9 @@ The header, footer and navigation come from [Site-wide content](cloudcannon:coll
 - **navigation** — header and footer links, logos, social links, copyright.
 - **site** — site title, description and the default sharing image.
 - **colors** / **icons** — the palettes offered in dropdowns elsewhere.
-- **tags** — the list of tags a post can be given.
+- **blog_tags** — the tags a post can be given, and their translated names.
 
 Link labels here are translated with the translate button, like any other shared text.
-
-## All translations in one place
-
-[Translations](cloudcannon:collections/locales) holds every translated string, one file per language. Each entry shows the **Original Text** (read-only) and the **Translation** you can edit.
-
-Most of the time the translate button is easier. Use this view when you want to work through a lot of text at once, or for text that never appears on the page itself:
-
-- `page_title` and `page_description` — browser tab and search results
-- `tags:` — tag names
-- `tag_page_titles:` — the browser tab title of each tag page
-
-Don't add or remove entries here. They're created automatically from the site's text.
 
 ## Publishing
 

@@ -65,6 +65,10 @@ collections_config:
         type: multiselect
         options:
           values: data.tags
+          value_key: slug
+          preview:
+            text:
+              - key: name
           empty_type: array
         cascade: true
       featured:
@@ -121,6 +125,16 @@ collections_config:
     _enabled_editors:
       - content
       - visual
+    _inputs:
+      tags:
+        type: multiselect
+        options:
+          values: data.tags
+          value_key: slug
+          preview:
+            text:
+              - key: name
+          empty_type: array
     schemas:
       default:
         path: .cloudcannon/schemas/post.md
@@ -134,6 +148,16 @@ collections_config:
     _enabled_editors:
       - content
       - visual
+    _inputs:
+      tags:
+        type: multiselect
+        options:
+          values: data.tags
+          value_key: slug
+          preview:
+            text:
+              - key: name
+          empty_type: array
     schemas:
       default:
         path: .cloudcannon/schemas/post.md
@@ -144,28 +168,6 @@ collections_config:
     disable_add: true
     disable_add_folder: true
     disable_file_actions: false
-  # Everything tagged with `data-rosey` lands here, one entry per key. No
-  # `url:` — it's a data surface, not a page.
-  locales:
-    path: rosey/locales
-    name: Locales
-    icon: translate
-    disable_add: true
-    disable_add_folder: true
-    disable_file_actions: true
-    _inputs:
-      value:
-        type: html
-        label: Translation
-        cascade: true
-      original:
-        hidden: true
-        cascade: true
-      _base_original:
-        disabled: true
-        hidden: false
-        label: Original Text
-        cascade: true
 
 collection_groups:
   - heading: Pages
@@ -179,11 +181,15 @@ collection_groups:
   - heading: Data
     collections:
       - data
-  - heading: Translations
-    collections:
-      - locales
 
 file_config:
+  - glob: src/_data/blog_tags.json
+    _inputs:
+      $:
+        type: array
+        label: Tags
+        options:
+          structures: _structures.tags
   - glob: src/pages/blog.md
     _inputs:
       permalink:
@@ -209,6 +215,34 @@ file_config:
                 _inputs:
                   value:
                     type: color
+  - glob: src/_data/translations.json
+    _inputs:
+      $:
+        label: Translations
+        comment: Blank fields show the English.
+      fr:
+        type: object
+        label: French
+      de:
+        type: object
+        label: German
+      title_format:
+        type: text
+        label: 'Page title format'
+        comment: "Use {title} for the page's title, e.g. {title} | Site name."
+      default_description:
+        type: textarea
+        label: 'Default description'
+        comment: "Used on pages with no English description of their own."
+      recent_posts:
+        type: text
+        label: 'Recent Posts heading'
+      tag_page_description:
+        type: textarea
+        label: 'Tag page description'
+      no_tagged_posts:
+        type: text
+        label: 'Tag page with no posts'
 
 data_config:
   icons:
@@ -216,7 +250,7 @@ data_config:
   colors:
     path: src/_data/colors.json
   tags:
-    path: src/_data/tags.json
+    path: src/_data/blog_tags.json
   # The connector reads these to populate its language switcher and to write
   # edits back.
   locales_fr:
@@ -227,6 +261,38 @@ data_config:
 # Each component ships a `*.cloudcannon.structure-value.yml` next to its Liquid
 # template; these globs collect them, so a new file is a new available block.
 _structures:
+  tags:
+    values:
+      - label: Tag
+        icon: style
+        preview:
+          text:
+            - key: name
+            - Tag
+          subtext:
+            - key: slug
+          icon: style
+        value:
+          slug:
+          name:
+          translations:
+            fr:
+            de:
+        _inputs:
+          slug:
+            type: text
+            comment: 'The web address in every language, e.g. "building" gives /fr/blog/tags/building/. Use lowercase letters, numbers and hyphens. Posts store this, so if you change it, pick the tag again on each post.'
+          name:
+            type: text
+          translations:
+            type: object
+            comment: Blank fields show the English.
+          translations.fr:
+            type: text
+            label: French
+          translations.de:
+            type: text
+            label: German
   content_blocks:
     values_from_glob:
       - /src/_includes/components/*.cloudcannon.structure-value.yml
@@ -388,6 +454,32 @@ _inputs:
           - Update SEO values for the page
         icon: query_stats
     cascade: true
+  seo.translations:
+    type: object
+    label: Translations
+    comment: Blank fields show the English.
+  seo.translations.fr:
+    type: object
+    label: French
+  seo.translations.fr.title:
+    type: text
+    label: Page title (French)
+    comment: The site name is added after it.
+  seo.translations.fr.page_description:
+    type: textarea
+    label: Page description (French)
+    comment: Falls back to the translated site default if the English is blank too.
+  seo.translations.de:
+    type: object
+    label: German
+  seo.translations.de.title:
+    type: text
+    label: Page title (German)
+    comment: The site name is added after it.
+  seo.translations.de.page_description:
+    type: textarea
+    label: Page description (German)
+    comment: Falls back to the translated site default if the English is blank too.
   layout:
     type: auto
     hidden: true

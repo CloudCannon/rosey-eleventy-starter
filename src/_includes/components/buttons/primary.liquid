@@ -3,6 +3,7 @@
   on the <a> it would swallow the icon and duplicate it on translated pages.
   Buttons carry their own `_uuid` because one block can hold several.
 {%- endcomment -%}
+{% if button_text != blank %}
 <button data-rosey-ns="{{ _uuid }}" style="--hover_brightness: {{ hover_brightness }}; background-color: {{background_color}}" class="button">
   <a style="color: {{text_color}}" href="{{ button_link | localizeUrl: locale }}">
     {% if button_icon %}
@@ -13,3 +14,4 @@
     <span data-rosey="button_text">{{ button_text }}</span>
   </a>
 </button>
+{% endif %}

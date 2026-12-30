@@ -2,12 +2,14 @@
   "blog:page_description": {
     "original": "A blog template with tags.",
     "value": "Eine Blog-Vorlage mit Schlagwörtern.",
-    "_base_original": "A blog template with tags."
+    "_base_original": "A blog template with tags.",
+    "_from_field": true
   },
   "blog:page_title": {
     "original": "Blog | Eleventy Multilingual Starter",
     "value": "Blog | Eleventy Multilingual Starter",
-    "_base_original": "Blog | Eleventy Multilingual Starter"
+    "_base_original": "Blog | Eleventy Multilingual Starter",
+    "_from_field": true
   },
   "blog:title": {
     "original": "Blog",
@@ -92,12 +94,14 @@
   "index:page_description": {
     "original": "A starting point for developers building a multilingual website with Eleventy, Rosey and CloudCannon. Create your own copy, and start translating.",
     "value": "Ein Ausgangspunkt für Entwicklerinnen und Entwickler, die eine mehrsprachige Website mit Eleventy, Rosey und CloudCannon bauen. Erstellen Sie Ihre eigene Kopie und legen Sie mit dem Übersetzen los.",
-    "_base_original": "A starting point for developers building a multilingual website with Eleventy, Rosey and CloudCannon. Create your own copy, and start translating."
+    "_base_original": "A starting point for developers building a multilingual website with Eleventy, Rosey and CloudCannon. Create your own copy, and start translating.",
+    "_from_field": true
   },
   "index:page_title": {
     "original": "Home | Eleventy Multilingual Starter",
     "value": "Startseite | Eleventy Multilingual Starter",
-    "_base_original": "Home | Eleventy Multilingual Starter"
+    "_base_original": "Home | Eleventy Multilingual Starter",
+    "_from_field": true
   },
   "nav:blog": {
     "original": "Blog",
@@ -112,61 +116,7 @@
   "recent_posts": {
     "original": "Recent Posts",
     "value": "Neueste Beiträge",
-    "_base_original": "Recent Posts"
-  },
-  "tag_page_description": {
-    "original": "Posts tagged on the Eleventy Multilingual Starter blog.",
-    "value": "Verschlagwortete Beiträge im Blog des Eleventy Multilingual Starter.",
-    "_base_original": "Posts tagged on the Eleventy Multilingual Starter blog."
-  },
-  "tag_page_titles:bells": {
-    "original": "Bells | Eleventy Multilingual Starter",
-    "value": "Glocken | Eleventy Multilingual Starter",
-    "_base_original": "Bells | Eleventy Multilingual Starter"
-  },
-  "tag_page_titles:email": {
-    "original": "Email | Eleventy Multilingual Starter",
-    "value": "E-Mail | Eleventy Multilingual Starter",
-    "_base_original": "Email | Eleventy Multilingual Starter"
-  },
-  "tag_page_titles:marketing": {
-    "original": "Marketing | Eleventy Multilingual Starter",
-    "value": "Marketing | Eleventy Multilingual Starter",
-    "_base_original": "Marketing | Eleventy Multilingual Starter"
-  },
-  "tag_page_titles:technology": {
-    "original": "Technology | Eleventy Multilingual Starter",
-    "value": "Technologie | Eleventy Multilingual Starter",
-    "_base_original": "Technology | Eleventy Multilingual Starter"
-  },
-  "tag_page_titles:whistles": {
-    "original": "Whistles | Eleventy Multilingual Starter",
-    "value": "Pfeifen | Eleventy Multilingual Starter",
-    "_base_original": "Whistles | Eleventy Multilingual Starter"
-  },
-  "tags:bells": {
-    "original": "Bells",
-    "value": "Glocken",
-    "_base_original": "Bells"
-  },
-  "tags:email": {
-    "original": "Email",
-    "value": "E-Mail",
-    "_base_original": "Email"
-  },
-  "tags:marketing": {
-    "original": "Marketing",
-    "value": "Marketing",
-    "_base_original": "Marketing"
-  },
-  "tags:technology": {
-    "original": "Technology",
-    "value": "Technologie",
-    "_base_original": "Technology"
-  },
-  "tags:whistles": {
-    "original": "Whistles",
-    "value": "Pfeifen",
-    "_base_original": "Whistles"
+    "_base_original": "Recent Posts",
+    "_from_field": true
   }
 }

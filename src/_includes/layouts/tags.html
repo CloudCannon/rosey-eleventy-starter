@@ -2,15 +2,13 @@
 layout: layouts/layout.html
 ---
 <div class="py-[96px]">
-    {%- comment -%}
-      Shares the `tags:` namespace with the chips in blog/summary.html, so a
-      label is translated once and reads the same everywhere.
-    {%- endcomment -%}
-    <h1
-      class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-center my-12"
-      data-rosey="{{ tagPage.tag }}">{{ tagPage.tag | tagLabel }}</h1>
+    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-center my-12">{{ tagPage.name }}</h1>
     <section class="blog-index mx-auto">
         {% assign posts = tagPage.posts %}
-        {% include 'partials/blog/list.html' %}
+        {% if posts.size > 0 %}
+          {% include 'partials/blog/list.html' %}
+        {% else %}
+          <p class="text-center">{{ translations[tagPage.locale].no_tagged_posts | default: 'No posts with this tag yet.' }}</p>
+        {% endif %}
     </section>
 </div>

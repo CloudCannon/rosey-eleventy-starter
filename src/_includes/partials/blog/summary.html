@@ -7,17 +7,11 @@
         loading="lazy"
         />
     </a>
-    {%- comment -%}
-      `root` resets the namespace, `ns` appends. These chips render under
-      several roots, so `ns` would mint a key per page instead of one shared
-      `tags:bells`. The slug stays English because it's the URL.
-    {%- endcomment -%}
-    <div class="blog-post-tag" data-rosey-root="tags">
+    <div class="blog-post-tag">
         {% for tag in post.data.tags limit:2 %}
         {% assign tag_slug = tag | downcase %}
         <a
-          href="{{ '/blog/tags/' | append: tag_slug | append: '/' | localizeUrl: locale }}"
-          data-rosey="{{ tag_slug }}">{{ tag_slug | tagLabel }}</a>
+          href="{{ '/blog/tags/' | append: tag_slug | append: '/' | localizeUrl: locale }}">{{ tag_slug | tagName: locale }}</a>
         {% endfor %}
     </div>
     <a

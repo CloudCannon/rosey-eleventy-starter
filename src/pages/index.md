@@ -13,6 +13,13 @@ seo:
   author_twitter_handle:
   open_graph_type:
   no_index: false
+  translations:
+    fr:
+      title: "Accueil"
+      page_description: "Un point de départ pour les développeurs qui créent un site multilingue avec Eleventy, Rosey et CloudCannon. Créez votre propre copie et commencez à traduire."
+    de:
+      title: "Startseite"
+      page_description: "Ein Ausgangspunkt für Entwicklerinnen und Entwickler, die eine mehrsprachige Website mit Eleventy, Rosey und CloudCannon bauen. Erstellen Sie Ihre eigene Kopie und legen Sie mit dem Übersetzen los."
 layout: layouts/component-page.html
 # Built once per locale so the Featured Posts block lists that locale's posts.
 # The page's own text is still translated by Rosey, via one shared set of keys.

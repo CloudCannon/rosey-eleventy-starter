@@ -1,0 +1,42 @@
+[
+	{
+		"slug": "bells",
+		"name": "Bells",
+		"translations": {
+			"fr": "Cloches",
+			"de": "Glocken"
+		}
+	},
+	{
+		"slug": "whistles",
+		"name": "Whistles",
+		"translations": {
+			"fr": "Sifflets",
+			"de": "Pfeifen"
+		}
+	},
+	{
+		"slug": "technology",
+		"name": "Technology",
+		"translations": {
+			"fr": "Technologie",
+			"de": "Technologie"
+		}
+	},
+	{
+		"slug": "marketing",
+		"name": "Marketing",
+		"translations": {
+			"fr": "Marketing",
+			"de": "Marketing"
+		}
+	},
+	{
+		"slug": "email",
+		"name": "Email",
+		"translations": {
+			"fr": "E-mail",
+			"de": "E-Mail"
+		}
+	}
+]

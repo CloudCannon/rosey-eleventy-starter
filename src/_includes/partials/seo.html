@@ -9,25 +9,23 @@
   English forever. Keys are opt-in: split-by-directory posts carry a translated
   title in their own frontmatter, which a key would overwrite.
 {%- endcomment -%}
-{%- assign _title_key = rosey_title_key -%}
-{%- assign _desc_key = rosey_description_key -%}
+{%- assign _title_key = '' -%}
+{%- assign _desc_key = '' -%}
 {%- if rosey_seo -%}
-    {%- if _title_key == blank -%}
-        {%- assign _title_key = rosey_root | append: ':page_title' -%}
-    {%- endif -%}
-    {%- if _desc_key == blank -%}
-        {%- assign _desc_key = rosey_root | append: ':page_description' -%}
-    {%- endif -%}
+    {%- assign _title_key = rosey_root | append: ':page_title' -%}
+    {%- assign _title_value = title | roseyTitleValue: seo, site, translations -%}
+    {%- assign _desc_key = rosey_root | append: ':page_description' -%}
+    {%- assign _desc_value = seo | roseyDescriptionValue: translations -%}
 {%- endif -%}
 
 {% if _title_key != blank %}
-    <title data-rosey="{{ _title_key }}">{{ _title }}</title>
+    <title data-rosey="{{ _title_key }}" data-rosey-value="{{ _title_value }}">{{ _title }}</title>
 {% else %}
     <title>{{ _title }}</title>
 {% endif %}
 
 {% if _desc_key != blank %}
-    <meta name="description" content="{{ _description }}" data-rosey-attrs-explicit='{"content":"{{ _desc_key }}"}'>
+    <meta name="description" content="{{ _description }}" data-rosey-attrs-explicit='{"content":"{{ _desc_key }}"}' data-rosey-value-attrs="{{ _desc_value }}">
     <meta property="og:description" content="{{ _description }}" data-rosey-attrs-explicit='{"content":"{{ _desc_key }}"}' />
 {% else %}
     <meta name="description" content="{{ _description }}">

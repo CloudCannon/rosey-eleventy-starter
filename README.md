@@ -158,9 +158,9 @@ Eleventy itself **must not** emit `/en/`. It builds English at the root and `ros
 
 |               | Rosey keys                                                                                             | Split by directory                                                    |
 | ------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
-| **Used for**  | Shared UI: nav, footer, headings, buttons, page-builder blocks, tag labels, `<title>`/meta description | Blog post bodies and their frontmatter                                |
+| **Used for**  | Shared UI: nav, footer, headings, buttons, page-builder blocks, `<title>`/meta description             | Blog post bodies and their frontmatter. Tag names are in `src/_data/blog_tags.json` |
 | **Lives in**  | `rosey/locales/{fr,de}.json`                                                                           | `src/pages/blog_fr/`, `src/pages/blog_de/`                            |
-| **Edited in** | The Locales collection, or the connector's translate button in the Visual Editor                       | The Blog (Français) / Blog (Deutsch) collections, like any other post |
+| **Edited in** | The connector's translate button in the Visual Editor, or translation fields                          | The Blog (Français) / Blog (Deutsch) collections, like any other post |
 
 Post files share filenames across languages (`email-delivery-tips.md` in all three directories), because permalinks are derived from `page.fileSlug`, not the title. That's what keeps `/en/blog/x/`, `/fr/blog/x/` and `/de/blog/x/` aligned for the locale picker and tag links.
 
@@ -168,14 +168,23 @@ Post files share filenames across languages (`email-delivery-tips.md` in all thr
 
 - `data-rosey-root` is set on `<main>` from `page.filePathStem` (see `src/_data/eleventyComputed.js`). It's deliberately shared across pagination pages, so `/blog/` and `/blog/1/` don't mint duplicate keys, and `blog_fr/x` maps back to `blog/x`.
 - Page-builder blocks are namespaced by `_uuid` (`data-rosey-ns="{{ _uuid }}"`), placed **inside** each component rather than on the loop in `component-page.html` — the loop element is what CloudCannon clones when a block is added or reordered.
-- Tag chips use `data-rosey-root="tags"`, not `data-rosey-ns`. `root` resets the namespace, `ns` appends to it; appending would give a separate key per page (`blog:tags:bells`, `tags:tags:bells`) instead of one shared `tags:bells`.
 - Button labels are wrapped in their own `<span data-rosey="button_text">` so the key captures the text without the icon markup.
 
 #### Head and SEO text
 
-Rosey scans `<head>`, and untagged head text is copied verbatim onto generated pages — so an untagged `<title>` stays English forever. Keys are **opt-in** per page via `rosey_seo: true` in frontmatter, with `rosey_title_key` / `rosey_description_key` overrides (`src/pages/tags.md` uses these for per-tag titles).
+Rosey scans `<head>`, and untagged head text is copied verbatim onto generated pages — so an untagged `<title>` stays English forever. Keys are **opt-in** per page via `rosey_seo: true` in frontmatter.
 
-Opt-in is deliberate, not laziness: blog posts set `rosey_seo: false`, because their head already comes from their own translated frontmatter and a Rosey key would overwrite it.
+Head text is translated in fields: `seo.translations` in each page's front matter, and `src/_data/translations.json` for the default description, the "Recent Posts" heading and the tag pages. The filters in `_11ty_config/rosey.js` put those values beside the key, and `write-locales` copies them into the locale files.
+
+Opt-in is deliberate, not laziness: blog posts and tag pages set `rosey_seo: false`, because their head is already translated and a Rosey key would overwrite it.
+
+#### Tags
+
+Each item in `src/_data/blog_tags.json` has a `slug`, a `name` and `translations` for each language. Posts store the slug, which is the same in every language because it's the URL (`/fr/blog/tags/marketing/`). The `tagName` filter (`_11ty_config/tags.js`) looks up the name for the page's language. Every page showing a tag is built once per language, so tags have no Rosey keys.
+
+The `tagPages` collection has a page for every tag used in **any** language, with a message when that language has no posts. Without those pages the locale picker would lead to a 404, or to a copy of the English page that Rosey makes for any missing URL.
+
+Don't name the data file `tags.json`: Eleventy would merge it into the `tags` of every post.
 
 #### Adding a language
 
@@ -184,6 +193,7 @@ Opt-in is deliberate, not laziness: blog posts set `rosey_seo: false`, because t
 3. Add a `posts_<code>` collection and a `data_config.locales_<code>` entry to `cloudcannon.config.yml`, and put the collection in the Blogging group.
 4. Add `'!blog_<code>/*'` to the `pages` collection's `glob` in `cloudcannon.config.yml`. Without it the new posts appear in both Pages and `posts_<code>`, and the Pages entry opens them with the wrong schema.
 5. Add the code to `--locales` in the `rosey:locales` script in `package.json`, so the first build writes `rosey/locales/<code>.json`. Until that file exists the language is missing from `_rcc/locales.json` and the connector's switcher won't offer it.
+6. Add the code to `translations` for each tag in `src/_data/blog_tags.json`, to the `tags` structure in `cloudcannon.config.yml`, and to `src/_data/translations.json`.
 
 Everything else — the locale picker, the `data-rcc-exclude` list, the tag pages, the blog listing — is derived from that one map.
 
